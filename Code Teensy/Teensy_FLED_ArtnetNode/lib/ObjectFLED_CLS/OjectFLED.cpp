@@ -338,10 +338,10 @@ void ObjectFLED::genFrameBuffer(uint32_t serp) {
   if (serp == 0) { // use faster loops if no serp
     switch (params & 0x3F) {
     case CORDER_RGBW: // R,G,B = R,G,B - MIN(R,G,B); W = MIN(R,G,B)
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-                             *((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+                             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
@@ -353,10 +353,10 @@ void ObjectFLED::genFrameBuffer(uint32_t serp) {
       } // for(leds in drawbuffer)
       break;
     case CORDER_GRBW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i) =
@@ -368,10 +368,10 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       }
       break;
     case CORDER_BGRW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
@@ -383,10 +383,10 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       }
       break;
     case CORDER_RBGW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
@@ -398,307 +398,307 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       }
       break;
     case CORDER_GBRW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
         *(frameBuffer + i + 3) = minRGB;
         j += 3;
       }
       break;
     case CORDER_BRGW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
         *(frameBuffer + i + 3) = minRGB;
         j += 3;
       }
       break;
     case CORDER_WRGB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
-        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025,
-                             *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025);
-        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025);
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * rLevel / 65025 - minRGB;
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
+        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
+                             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += 3;
       }
       break;
     case CORDER_WRBG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i) = minRGB;
         j += 3;
       }
       break;
     case CORDER_WGRB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += 3;
       }
       break;
     case CORDER_WGBR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i) = minRGB;
         j += 3;
       }
       break;
     case CORDER_WBRG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += 3;
       }
       break;
     case CORDER_WBGR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += 3;
       }
       break;
     case CORDER_RWGB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += 3;
       }
       break;
     case CORDER_RWBG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += 3;
       }
       break;
     case CORDER_GWRB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
-        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j + 2) * rLevel / 65025,
-                             *((uint8_t *)drawBuffer + j) * gLevel / 65025);
-        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * gLevel / 65025 - minRGB;
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
+        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
+                             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += 3;
       }
       break;
     case CORDER_GWBR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += 3;
       }
       break;
     case CORDER_BWRG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
-        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j + 2) * rLevel / 65025,
-                             *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025);
-        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j) * bLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
+        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
+                             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += 3;
       }
       break;
     case CORDER_BWGR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += 3;
       }
       break;
     case CORDER_RGWB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) = minRGB;
         j += 3;
       }
       break;
     case CORDER_RBWG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 1) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) = minRGB;
         j += 3;
       }
       break;
     case CORDER_GRWB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) = minRGB;
         j += 3;
       }
       break;
     case CORDER_GBWR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
                              *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
-        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025);
-        *(frameBuffer + i) =
+        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
+        *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) = minRGB;
         j += 3;
       }
       break;
     case CORDER_BRWG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 2) = minRGB;
         j += 3;
       }
       break;
     case CORDER_BGWR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 2) = minRGB;
         j += 3;
       }
       break;
     case CORDER_GBR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         *(frameBuffer + i + 2) = *((uint8_t *)drawBuffer + j) * rLevel / 65025;
         *(frameBuffer + i) = *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025;
         *(frameBuffer + i + 1) =
@@ -707,7 +707,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       } // for(leds in drawbuffer)
       break;
     case CORDER_BGR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         *(frameBuffer + i + 2) = *((uint8_t *)drawBuffer + j) * rLevel / 65025;
         *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025;
@@ -716,7 +716,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       } // for(leds in drawbuffer)
       break;
     case CORDER_BRG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         *(frameBuffer + i + 1) = *((uint8_t *)drawBuffer + j) * rLevel / 65025;
         *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025;
@@ -725,7 +725,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       } // for(leds in drawbuffer)
       break;
     case CORDER_GRB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         *(frameBuffer + i + 1) = *((uint8_t *)drawBuffer + j) * rLevel / 65025;
         *(frameBuffer + i) = *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025;
         *(frameBuffer + i + 2) =
@@ -735,7 +735,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       break;
     case CORDER_RGB:
     default:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         *(frameBuffer + i) = *((uint8_t *)drawBuffer + j) * rLevel / 65025;
         *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025;
@@ -747,10 +747,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
   } else { // serpentine
     switch (params & 0x3F) {
     case CORDER_RGBW: // R,G,B = R,G,B - MIN(R,G,B); W = MIN(R,G,B)
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
- uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-                             *((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
             j = i / 4 * 3;
@@ -760,6 +757,9 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
             jChange = -3;
           }
         }
+ uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
+                             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
@@ -771,19 +771,19 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       } // for(leds in drawbuffer)
       break;
     case CORDER_GRBW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i) =
@@ -795,19 +795,19 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       }
       break;
     case CORDER_BGRW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
@@ -819,19 +819,19 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       }
       break;
     case CORDER_RBGW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
@@ -843,343 +843,343 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       }
       break;
     case CORDER_GBRW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
         *(frameBuffer + i + 3) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_BRGW:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
         *(frameBuffer + i + 3) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_WRGB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_WRBG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_WGRB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_WGBR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_WBRG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_WBGR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j + 1) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_RWGB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_RWBG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i) =
             *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_GWRB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
-        *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * gLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_GWBR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * gLevel / 65025 - minRGB;
-        *(frameBuffer + i + 1) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) =
             *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_BWRG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
 		uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
-		*((uint8_t *)drawBuffer + j + 1) * rLevel / 65025);
-minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
-        *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025 - minRGB;
+		*((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
         *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 1) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_BGWR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 4) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 4) {
         if (i % (serp * 4) == 0) {
           if (jChange < 0) {
-            j = i / 4 * 4;
+            j = i / 4 * 3;
             jChange = 3;
           } else {
-            j = (i / 4 + serp - 1) * 4;
+            j = (i / 4 + serp - 1) * 3;
             jChange = -3;
           }
         }
-        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j + 3) * rLevel / 65025,
-                             *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025);
-        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j) * bLevel / 65025);
-        *(frameBuffer + i + 2) =
-            *((uint8_t *)drawBuffer + j + 3) * rLevel / 65025 - minRGB;
+        uint8_t minRGB = MIN(*((uint8_t *)drawBuffer + j) * rLevel / 65025,
+                             *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025);
+        minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025);
+        *(frameBuffer + i + 3) =
+            *((uint8_t *)drawBuffer + j) * rLevel / 65025 - minRGB;
         *(frameBuffer + i + 1) =
-            *((uint8_t *)drawBuffer + j + 2) * gLevel / 65025 - minRGB;
+            *((uint8_t *)drawBuffer + j + 1) * gLevel / 65025 - minRGB;
         *(frameBuffer + i) =
-            *((uint8_t *)drawBuffer + j) * bLevel / 65025 - minRGB;
-        *(frameBuffer + i + 3) = minRGB;
+            *((uint8_t *)drawBuffer + j + 2) * bLevel / 65025 - minRGB;
+        *(frameBuffer + i + 2) = minRGB;
         j += jChange;
       }
       break;
     case CORDER_GBR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         if (i % (serp * 3) == 0) {
           if (jChange < 0) {
             j = i / 3 * 3;
@@ -1197,7 +1197,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       } // for(leds in drawbuffer)
       break;
     case CORDER_BGR:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         if (i % (serp * 3) == 0) {
           if (jChange < 0) {
             j = i / 3 * 3;
@@ -1215,7 +1215,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       } // for(leds in drawbuffer)
       break;
     case CORDER_BRG:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         if (i % (serp * 3) == 0) {
           if (jChange < 0) {
             j = i / 3 * 3;
@@ -1233,7 +1233,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       } // for(leds in drawbuffer)
       break;
     case CORDER_GRB:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         if (i % (serp * 3) == 0) {
           if (jChange < 0) {
             j = i / 3 * 3;
@@ -1252,7 +1252,7 @@ minRGB = MIN(minRGB, *((uint8_t *)drawBuffer + j + 2) * rLevel / 65025);
       break;
     case CORDER_RGB:
     default:
-      for (uint16_t i = 0; i < (numbytes * numpins); i += 3) {
+      for (uint32_t i = 0; i < (numbytes * numpins); i += 3) {
         if (i % (serp * 3) == 0) {
           if (jChange < 0) {
             j = i / 3 * 3;
@@ -1517,6 +1517,12 @@ void drawSquare(void *leds, uint16_t planeY, uint16_t planeX, int yCorner,
   }   // for y
 } // drawSquare()
 
+// Deprecated, kept for compatibility. A setPixel() value never reaches the
+// next frame: show() rebuilds the whole frameBuffer from drawBuffer
+// (genFrameBuffer()). Written while a transfer is running, it can only
+// disturb that transfer, since isr() reads the same buffer.
+// getPixel() reads that same buffer, not drawBuffer. The index bound
+// (numbytes / 4) only covers one output.
 // set one pixel in CRGB array
 void ObjectFLED::setPixel(uint32_t index, uint8_t r, uint8_t g, uint8_t b,
                           uint8_t w) {
